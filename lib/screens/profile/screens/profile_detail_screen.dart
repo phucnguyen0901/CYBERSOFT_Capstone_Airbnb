@@ -76,6 +76,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
       appBar: _appBar(),
       body: SafeArea(
         child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
           child: Padding(
             padding: EdgeInsetsGeometry.all(16),
             child: Column(

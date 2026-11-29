@@ -18,6 +18,14 @@ Future<void> main() async {
   await dotenv.load(fileName: ".env");
 
   SystemChrome.setEnabledSystemUIMode(.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      systemStatusBarContrastEnforced: false,
+      statusBarColor: Colors.transparent,
+      statusBarBrightness: .light,
+      statusBarIconBrightness: .dark,
+    ),
+  );
 
   var authProvider = AuthProvider();
   var userProvider = UserProvider();
@@ -63,12 +71,6 @@ class _AirbnbAppState extends State<AirbnbApp> {
         appBarTheme: const AppBarThemeData(
           surfaceTintColor: Colors.transparent,
           backgroundColor: Colors.transparent,
-          systemOverlayStyle: SystemUiOverlayStyle(
-            systemStatusBarContrastEnforced: false,
-            statusBarColor: Colors.transparent,
-            statusBarBrightness: .light,
-            statusBarIconBrightness: .dark,
-          ),
         ),
         iconTheme: const IconThemeData(size: 20),
         scaffoldBackgroundColor: Colors.white,

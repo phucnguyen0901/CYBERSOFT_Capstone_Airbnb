@@ -39,6 +39,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         appBar: _appBar(),
         floatingActionButton: MapButton(),
         body: ListView.builder(
+          physics: const BouncingScrollPhysics(),
           padding: EdgeInsets.all(16),
           itemCount: rooms.length,
           itemBuilder: (context, index) {

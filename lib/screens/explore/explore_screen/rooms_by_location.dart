@@ -40,7 +40,8 @@ class _RoomsByLocation extends State<RoomsByLocation> {
       body: Padding(
         padding: const EdgeInsets.only(top: 8),
         child: ListView.builder(
-          padding: EdgeInsets.all(16),
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.all(16),
           itemCount: rooms.length,
           itemBuilder: (context, index) {
             var room = rooms[index];

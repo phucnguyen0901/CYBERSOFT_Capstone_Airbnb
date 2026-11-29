@@ -115,7 +115,8 @@ class _SearchScreenState extends State<SearchScreen> {
           const SizedBox(height: 16),
           Expanded(
             child: ListView.builder(
-              padding: EdgeInsets.symmetric(vertical: 16),
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(vertical: 16),
               itemCount: locationList.length,
               itemBuilder: ((context, index) {
                 var item = locationList[index];
@@ -152,7 +153,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   color: Colors.grey[200],
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: (item.hinhAnh.isEmpty)
+                child: (item.hinhAnh.isEmpty || item.hinhAnh == 'string')
                     ? Padding(
                         padding: const EdgeInsets.all(8),
                         child: normalSvgIcon(
