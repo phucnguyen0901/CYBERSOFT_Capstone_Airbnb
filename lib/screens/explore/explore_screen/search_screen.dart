@@ -129,9 +129,10 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  InkWell _locationTile(ViTriViewModel item) {
+  InkWell? _locationTile(ViTriViewModel item) {
     final String diaChi =
         '${item.tenViTri}, ${item.tinhThanh}, ${item.quocGia}';
+    if (diaChi.contains('string')) return null;
     return InkWell(
       onTap: () {
         Navigator.of(context).push(
@@ -166,7 +167,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
               ),
               const SizedBox(width: 16),
-              Expanded(child: Text(diaChi)),
+              Expanded(child: Text(diaChi, maxLines: 2, overflow: .ellipsis)),
             ],
           ),
         ),

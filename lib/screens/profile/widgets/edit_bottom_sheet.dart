@@ -132,12 +132,7 @@ class _EditBottomSheetState extends State<EditBottomSheet> {
   Row _header(BuildContext context) {
     return Row(
       children: [
-        IconButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          icon: const Icon(Icons.close),
-        ),
+        CloseButton(),
         const Expanded(
           child: Center(
             child: Text('Edit profile', style: TextStyle(fontWeight: .bold)),

@@ -1,6 +1,5 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/floatting_bottom_bar.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/floatting_top_bar.dart';
 import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/review_container.dart';
 import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/room_bedroom.dart';
 import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/room_conveniences.dart';
@@ -17,14 +16,20 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          _mainBody(),
-          TopBar(context: context),
-        ],
-      ),
+      extendBodyBehindAppBar: true,
+      appBar: _appBar(context),
+      body: _mainBody(),
       bottomSheet: BottomBar(room: room),
+    );
+  }
+
+  AppBar _appBar(BuildContext context) {
+    return AppBar(
+      leading: IconButton(
+        onPressed: () => Navigator.of(context).pop(),
+        icon: Icon(Icons.arrow_back),
+        style: IconButton.styleFrom(backgroundColor: Colors.white),
+      ),
     );
   }
 

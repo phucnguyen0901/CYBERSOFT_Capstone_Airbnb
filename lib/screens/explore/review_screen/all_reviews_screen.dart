@@ -1,5 +1,5 @@
 import 'package:airbnb_cybersoft/models/comment_model.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/review_comment_view.dart';
+import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/comment_content.dart';
 import 'package:flutter/material.dart';
 
 class AllReviews extends StatelessWidget {
@@ -29,11 +29,14 @@ class AllReviews extends StatelessWidget {
         shrinkWrap: true,
         itemBuilder: (context, index) {
           final comment = comments[index];
-          return AspectRatio(
-            aspectRatio: 3 / 2,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16, bottom: 16),
-              child: CommentView(comment: comment),
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+            child: Column(
+              children: [
+                CommentContent(comment: comment, allowScroll: false),
+                const SizedBox(height: 32),
+                const Divider(),
+              ],
             ),
           );
         },

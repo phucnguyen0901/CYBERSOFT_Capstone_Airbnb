@@ -161,13 +161,7 @@ class _AuthBottomSheetState extends State<AuthBottomSheet> {
             child: Text(title, style: const TextStyle(fontSize: titleFontSize)),
           ),
         ),
-        SizedBox(
-          width: 48,
-          child: IconButton(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.close_rounded),
-          ),
-        ),
+        const SizedBox(width: 48, child: CloseButton()),
       ],
     );
   }

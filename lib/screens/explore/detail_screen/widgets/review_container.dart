@@ -1,6 +1,6 @@
 import 'package:airbnb_cybersoft/models/comment_model.dart';
 import 'package:airbnb_cybersoft/providers/auth_provider.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/review_comment_view.dart';
+import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/comment_content.dart';
 import 'package:airbnb_cybersoft/screens/explore/review_screen/all_reviews_screen.dart';
 import 'package:airbnb_cybersoft/screens/explore/review_screen/write_comment_screen.dart';
 import 'package:airbnb_cybersoft/services/comment_service.dart';
@@ -106,11 +106,22 @@ class _ReviewContainerState extends State<ReviewContainer> {
               child: Text('Empty!', style: TextStyle(color: Colors.grey)),
             )
           : ListView.builder(
-              itemCount: (revComments.length > 10) ? 10 : revComments.length,
               scrollDirection: Axis.horizontal,
+              itemCount: (revComments.length > 10) ? 10 : revComments.length,
               itemBuilder: (context, index) {
                 var comment = revComments[index];
-                return CommentView(comment: comment);
+                return Padding(
+                  padding: const EdgeInsets.only(right: 16),
+                  child: Container(
+                    width: 340,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: CommentContent(comment: comment, allowScroll: true),
+                  ),
+                );
               },
             ),
     );

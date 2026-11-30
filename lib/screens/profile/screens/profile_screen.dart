@@ -28,9 +28,9 @@ class _ProfileScreen extends State<ProfileScreen> {
               const SizedBox(height: 16),
               _header(user),
               const DividerWidget(),
-              Padding(
-                padding: const EdgeInsetsGeometry.symmetric(horizontal: 16),
-                child: const Text(
+              const Padding(
+                padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
+                child: Text(
                   'Activity',
                   style: TextStyle(fontSize: titleFontSize),
                 ),
@@ -56,7 +56,7 @@ class _ProfileScreen extends State<ProfileScreen> {
             backgroundImage: NetworkImage(user.avatar!),
             onBackgroundImageError: (exception, stackTrace) => Container(
               color: Colors.grey,
-              child: Icon(Icons.image_not_supported),
+              child: const Icon(Icons.image_not_supported),
             ),
           ),
           const SizedBox(height: 16),

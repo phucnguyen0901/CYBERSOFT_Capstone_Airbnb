@@ -115,16 +115,14 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
                     Column(
                       crossAxisAlignment: .start,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 8),
-                          child: const Text(
-                            'Some info is shown in it\'s original language.',
-                            maxLines: 2,
-                          ),
+                        const Text(
+                          'Some info is shown in it\'s original language.',
+                          maxLines: 2,
                         ),
 
                         TextButton(
                           onPressed: () {},
+                          style: TextButton.styleFrom(padding: .zero),
                           child: const Text(
                             'Translate',
                             style: TextStyle(decoration: .underline),
@@ -190,7 +188,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
 
   AppBar _appBar() {
     return AppBar(
-      leading: BackButton(),
+      leading: const BackButton(),
       actions: [
         TextButton(
           onPressed: () {
