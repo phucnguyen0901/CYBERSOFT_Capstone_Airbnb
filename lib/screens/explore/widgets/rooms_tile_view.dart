@@ -1,6 +1,6 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/detail_screen.dart';
-import 'package:airbnb_cybersoft/screens/explore/explore_screen/widgets/room_location.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/detail_screen.dart';
+import 'package:airbnb_cybersoft/screens/explore/widgets/room_location.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:flutter/material.dart';
 
@@ -59,7 +59,7 @@ class RoomsTileView extends StatelessWidget {
     );
   }
 
-  ClipRRect _roomImages(PhongViewModel room) {
+  Widget _roomImages(PhongViewModel room) {
     return ClipRRect(
       borderRadius: BorderRadiusGeometry.circular(24),
       child: AspectRatio(

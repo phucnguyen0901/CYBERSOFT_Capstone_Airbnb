@@ -1,7 +1,7 @@
 import 'package:airbnb_cybersoft/providers/activity_provider.dart';
 import 'package:airbnb_cybersoft/providers/user_provider.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/detail_screen.dart';
-import 'package:airbnb_cybersoft/utils/constant.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/detail_screen.dart';
+import 'package:airbnb_cybersoft/utils/svg_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -51,8 +51,8 @@ class _ActivityListViewState extends State<ActivityListView> {
             itemCount: activities.length,
             padding: const EdgeInsets.all(16),
             itemBuilder: (context, index) {
-              var reserveInfo = activities[index];
-              var room = rooms[index];
+              final reserveInfo = activities[index];
+              final room = rooms[index];
               return GestureDetector(
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
@@ -99,15 +99,32 @@ class _ActivityListViewState extends State<ActivityListView> {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          const Icon(
-                            Icons.calendar_month_outlined,
-                            color: Colors.grey,
+                          normalSvgIcon(
+                            assetName:
+                                'assets/icons/detail_room_icon/Calendar-2.svg',
                             size: 20,
+                            padding: 0,
+                            color: Colors.grey,
                           ),
                           const SizedBox(width: 8),
-                          Text(
-                            'From ${dateTime(reserveInfo.ngayDen)} to ${dateTime(reserveInfo.ngayDi)}',
-                            style: const TextStyle(color: Colors.grey),
+                          Row(
+                            children: [
+                              Text(
+                                dateTime(reserveInfo.ngayDen),
+                                style: const TextStyle(color: Colors.grey),
+                              ),
+                              const Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 8),
+                                child: Icon(
+                                  Icons.arrow_right_alt_rounded,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                              Text(
+                                dateTime(reserveInfo.ngayDi),
+                                style: const TextStyle(color: Colors.grey),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -123,24 +140,6 @@ class _ActivityListViewState extends State<ActivityListView> {
                           Text(
                             '${reserveInfo.soLuongKhach.toString()} guest(s)',
                             style: const TextStyle(color: Colors.grey),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.monetization_on_outlined,
-                            size: 20,
-                            color: primaryColor,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '${room.giaTien}\$ per. night',
-                            style: const TextStyle(
-                              fontWeight: .bold,
-                              color: primaryColor,
-                            ),
                           ),
                         ],
                       ),

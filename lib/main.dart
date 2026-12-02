@@ -1,7 +1,7 @@
 import 'package:airbnb_cybersoft/providers/activity_provider.dart';
 import 'package:airbnb_cybersoft/providers/auth_provider.dart';
 import 'package:airbnb_cybersoft/providers/user_provider.dart';
-import 'package:airbnb_cybersoft/screens/explore/explore_screen/explore_screen.dart';
+import 'package:airbnb_cybersoft/screens/explore/screens/explore_screen.dart';
 import 'package:airbnb_cybersoft/screens/profile/screens/profile_screen.dart';
 import 'package:airbnb_cybersoft/screens/profile/screens/register_screen.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
@@ -81,16 +81,22 @@ class _AirbnbAppState extends State<AirbnbApp> {
         bottomSheetTheme: const BottomSheetThemeData(
           backgroundColor: Colors.white,
         ),
+        bottomNavigationBarTheme: BottomNavigationBarThemeData(
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Colors.white,
+          selectedItemColor: primaryColor,
+        ),
       ),
       home: Scaffold(
+        extendBody: true,
         body: SafeArea(
           child: IndexedStack(
             index: _navIndex,
             children: [
               ExploreScreen(),
-              Center(),
-              Center(),
-              Center(),
+              // Center(),
+              // Center(),
+              // Center(),
               authProvider.isLogin
                   ? const ProfileScreen()
                   : const RegisterScreen(),
@@ -105,10 +111,6 @@ class _AirbnbAppState extends State<AirbnbApp> {
 
   Widget _navigationBar() {
     return BottomNavigationBar(
-      type: BottomNavigationBarType.fixed,
-      elevation: 0,
-      backgroundColor: Colors.white,
-      selectedItemColor: primaryColor,
       currentIndex: _navIndex,
       items: List.generate(navBarItems.length, (index) {
         final navItem = navBarItems[index];

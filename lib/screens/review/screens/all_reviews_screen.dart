@@ -1,5 +1,5 @@
 import 'package:airbnb_cybersoft/models/comment_model.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/comment_content.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/comment_content.dart';
 import 'package:flutter/material.dart';
 
 class AllReviews extends StatelessWidget {

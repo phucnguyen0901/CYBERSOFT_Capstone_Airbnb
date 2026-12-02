@@ -1,9 +1,9 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/floatting_bottom_bar.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/review_container.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/room_bedroom.dart';
-import 'package:airbnb_cybersoft/screens/explore/detail_screen/widgets/room_conveniences.dart';
-import 'package:airbnb_cybersoft/screens/explore/explore_screen/widgets/room_location.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/floatting_bottom_bar.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/review_container.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/room_bedroom.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/room_conveniences.dart';
+import 'package:airbnb_cybersoft/screens/explore/widgets/room_location.dart';
 import 'package:airbnb_cybersoft/utils/divider_widget.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:airbnb_cybersoft/utils/svg_icon.dart';

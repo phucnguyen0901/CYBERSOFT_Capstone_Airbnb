@@ -20,14 +20,19 @@ Padding stateSvgIcon({
   );
 }
 
-Padding normalSvgIcon({String? assetName, Color? color = Colors.black}) {
+Padding normalSvgIcon({
+  String? assetName,
+  Color color = Colors.black,
+  double size = 24,
+  double padding = 4,
+}) {
   return Padding(
-    padding: const EdgeInsets.all(4),
+    padding: EdgeInsets.all(padding),
     child: SvgPicture.asset(
       assetName!,
-      width: 24,
-      height: 24,
-      colorFilter: ColorFilter.mode(color as Color, BlendMode.srcIn),
+      width: size,
+      height: size,
+      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
     ),
   );
 }
