@@ -45,6 +45,7 @@ class CommentContent extends StatelessWidget {
               ),
             ),
             Row(
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   double.parse(comment.saoBinhLuan.toString())
@@ -60,7 +61,7 @@ class CommentContent extends StatelessWidget {
             ? Expanded(
                 child: SingleChildScrollView(child: Text(comment.noiDung)),
               )
-            : Text(comment.noiDung),
+            : Text(comment.noiDung, maxLines: 20, overflow: .ellipsis),
       ],
     );
   }

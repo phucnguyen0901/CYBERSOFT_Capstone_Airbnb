@@ -1,5 +1,6 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/services/location_service.dart';
+import 'package:airbnb_cybersoft/utils/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class RoomLocation extends StatefulWidget {
@@ -36,7 +37,12 @@ class _RoomLocationState extends State<RoomLocation> {
     Color color = (widget.color) ?? Colors.black;
     return Row(
       children: [
-        Icon(Icons.location_on_outlined, color: color),
+        normalSvgIcon(
+          assetName: 'assets/icons/appbar_icon/Location.svg',
+          color: color,
+          size: 20,
+          padding: 0,
+        ),
         const SizedBox(width: 8),
         Text(location, style: TextStyle(color: color)),
       ],

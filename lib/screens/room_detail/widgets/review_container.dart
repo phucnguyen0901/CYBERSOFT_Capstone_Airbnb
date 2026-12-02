@@ -1,6 +1,6 @@
 import 'package:airbnb_cybersoft/models/comment_model.dart';
 import 'package:airbnb_cybersoft/providers/auth_provider.dart';
-import 'package:airbnb_cybersoft/screens/room_detail/widgets/comment_content.dart';
+import 'package:airbnb_cybersoft/screens/review/widgets/comment_content.dart';
 import 'package:airbnb_cybersoft/screens/review/screens/all_reviews_screen.dart';
 import 'package:airbnb_cybersoft/screens/review/screens/write_comment_screen.dart';
 import 'package:airbnb_cybersoft/services/comment_service.dart';

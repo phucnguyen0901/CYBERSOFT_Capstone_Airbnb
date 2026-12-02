@@ -82,13 +82,14 @@ class _AirbnbAppState extends State<AirbnbApp> {
           backgroundColor: Colors.white,
         ),
         bottomNavigationBarTheme: BottomNavigationBarThemeData(
+          elevation: 0,
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
           selectedItemColor: primaryColor,
         ),
+        dividerTheme: DividerThemeData(color: Colors.grey[300]),
       ),
       home: Scaffold(
-        extendBody: true,
         body: SafeArea(
           child: IndexedStack(
             index: _navIndex,
