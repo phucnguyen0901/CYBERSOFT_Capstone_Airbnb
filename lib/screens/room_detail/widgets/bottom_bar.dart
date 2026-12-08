@@ -1,6 +1,7 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/providers/auth_provider.dart';
 import 'package:airbnb_cybersoft/screens/reservation/screens/reservation_screen.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_price.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -27,16 +28,7 @@ class BottomBar extends StatelessWidget {
             child: Row(
               mainAxisAlignment: .spaceBetween,
               children: [
-                Row(
-                  children: [
-                    const Icon(Icons.monetization_on_outlined),
-                    const SizedBox(width: 8),
-                    Text(
-                      '${room.giaTien}\$ per. night ',
-                      style: const TextStyle(fontWeight: .bold, fontSize: 18),
-                    ),
-                  ],
-                ),
+                RoomPrice(room: room, textColor: Colors.black, textSize: 18),
                 GestureDetector(
                   onTap: () {
                     if (authProvider.isLogin == true) {

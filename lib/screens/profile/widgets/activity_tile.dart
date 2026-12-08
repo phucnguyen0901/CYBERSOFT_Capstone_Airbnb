@@ -2,6 +2,7 @@ import 'package:airbnb_cybersoft/models/booking_model.dart';
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/screens/room_detail/detail_screen.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/room_image.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_name.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/svg_icon.dart';
 import 'package:flutter/material.dart';
 
@@ -41,14 +42,7 @@ class ActivityTile extends StatelessWidget {
             Row(
               crossAxisAlignment: .start,
               children: [
-                Expanded(
-                  child: Text(
-                    room.tenPhong,
-                    style: const TextStyle(fontWeight: .bold),
-                    maxLines: 2,
-                    overflow: .ellipsis,
-                  ),
-                ),
+                Expanded(child: RoomName(room: room)),
                 const SizedBox(width: 32),
               ],
             ),

@@ -1,11 +1,12 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
-import 'package:airbnb_cybersoft/screens/room_detail/widgets/floatting_bottom_bar.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/bottom_bar.dart';
 import 'package:airbnb_cybersoft/screens/room_detail/widgets/review_area.dart';
 import 'package:airbnb_cybersoft/screens/room_detail/widgets/bedroom_area.dart';
 import 'package:airbnb_cybersoft/screens/room_detail/widgets/conveniences_area.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/room_location.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/room_image.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/divider_widget.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_name.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/svg_icon.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,7 @@ class DetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                _roomName(),
+                RoomName(room: room, textSize: titleFontSize),
                 const SizedBox(height: 16),
                 RoomLocation(room: room),
                 const DividerWidget(),
@@ -65,13 +66,6 @@ class DetailScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Text _roomName() {
-    return Text(
-      room.tenPhong,
-      style: const TextStyle(fontSize: titleFontSize, fontWeight: .bold),
     );
   }
 

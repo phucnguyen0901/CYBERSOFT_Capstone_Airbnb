@@ -1,7 +1,9 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/screens/room_detail/detail_screen.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_image.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/room_location.dart';
-import 'package:airbnb_cybersoft/utils/constant.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_name.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_price.dart';
 import 'package:flutter/material.dart';
 
 class RoomTile extends StatelessWidget {
@@ -10,6 +12,7 @@ class RoomTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var room2 = room;
     return GestureDetector(
       onTap: () => Navigator.of(
         context,
@@ -19,58 +22,18 @@ class RoomTile extends StatelessWidget {
           mainAxisSize: .min,
           crossAxisAlignment: .start,
           children: [
-            _roomImages(room),
+            ClipRRect(
+              borderRadius: BorderRadiusGeometry.circular(24),
+              child: RoomImage(room: room2),
+            ),
             const SizedBox(height: 16),
-            _roomName(room),
+            RoomName(room: room),
             const SizedBox(height: 8),
             RoomLocation(room: room, color: Colors.grey),
             const SizedBox(height: 4),
-            _roomPrice(room),
+            RoomPrice(room: room),
             const SizedBox(height: 48),
           ],
-        ),
-      ),
-    );
-  }
-
-  Row _roomPrice(PhongViewModel room) {
-    return Row(
-      children: [
-        const Icon(
-          Icons.monetization_on_outlined,
-          size: 20,
-          color: primaryColor,
-        ),
-        const SizedBox(width: 8),
-        Text(
-          '${room.giaTien}\$ per. night',
-          style: const TextStyle(fontWeight: .bold, color: primaryColor),
-        ),
-      ],
-    );
-  }
-
-  Widget _roomName(PhongViewModel room) {
-    return Text(
-      room.tenPhong,
-      style: const TextStyle(fontWeight: .bold),
-      maxLines: 2,
-      overflow: .ellipsis,
-    );
-  }
-
-  Widget _roomImages(PhongViewModel room) {
-    return ClipRRect(
-      borderRadius: BorderRadiusGeometry.circular(24),
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: Image.network(
-          room.hinhAnh,
-          fit: .cover,
-          errorBuilder: (context, error, stackTrace) => Container(
-            color: Colors.grey[300],
-            child: const Center(child: Icon(Icons.image_not_supported)),
-          ),
         ),
       ),
     );
