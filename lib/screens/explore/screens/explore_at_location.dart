@@ -1,10 +1,10 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
-import 'package:airbnb_cybersoft/screens/explore/widgets/rooms_tile_view.dart';
+import 'package:airbnb_cybersoft/screens/explore/widgets/room_tile.dart';
 import 'package:airbnb_cybersoft/services/room_service.dart';
 import 'package:flutter/material.dart';
 
-class RoomsByLocation extends StatefulWidget {
-  const RoomsByLocation({
+class ExploreAtLocation extends StatefulWidget {
+  const ExploreAtLocation({
     super.key,
     required this.maViTri,
     required this.diaChi,
@@ -13,10 +13,10 @@ class RoomsByLocation extends StatefulWidget {
   final String diaChi;
 
   @override
-  State<RoomsByLocation> createState() => _RoomsByLocation();
+  State<ExploreAtLocation> createState() => _ExploreAtLocation();
 }
 
-class _RoomsByLocation extends State<RoomsByLocation> {
+class _ExploreAtLocation extends State<ExploreAtLocation> {
   List<PhongViewModel> rooms = [];
 
   @override
@@ -45,7 +45,7 @@ class _RoomsByLocation extends State<RoomsByLocation> {
           itemCount: rooms.length,
           itemBuilder: (context, index) {
             var room = rooms[index];
-            return RoomsTileView(room: room);
+            return RoomTile(room: room);
           },
         ),
       ),

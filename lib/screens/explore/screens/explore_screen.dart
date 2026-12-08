@@ -3,8 +3,8 @@ import 'package:airbnb_cybersoft/screens/explore/screens/search_screen.dart';
 import 'package:airbnb_cybersoft/screens/explore/widgets/map_button.dart';
 import 'package:airbnb_cybersoft/services/room_service.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
-import 'package:airbnb_cybersoft/screens/explore/widgets/rooms_tile_view.dart';
-import 'package:airbnb_cybersoft/utils/svg_icon.dart';
+import 'package:airbnb_cybersoft/screens/explore/widgets/room_tile.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -44,7 +44,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           itemCount: rooms.length,
           itemBuilder: (context, index) {
             var room = rooms[index];
-            return RoomsTileView(room: room);
+            return RoomTile(room: room);
           },
         ),
       ),

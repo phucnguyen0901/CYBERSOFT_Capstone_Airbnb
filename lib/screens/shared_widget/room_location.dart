@@ -1,6 +1,6 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/services/location_service.dart';
-import 'package:airbnb_cybersoft/utils/svg_icon.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class RoomLocation extends StatefulWidget {

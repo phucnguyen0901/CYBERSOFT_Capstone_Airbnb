@@ -30,60 +30,65 @@ class ReservationBottomBar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               mainAxisAlignment: .spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    const Icon(Icons.monetization_on_outlined),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Total:   ${widget.room.giaTien * dayCount}\$',
-                      style: const TextStyle(fontWeight: .bold, fontSize: 18),
-                    ),
-                  ],
-                ),
-                GestureDetector(
-                  onTap: (dayCount == 0)
-                      ? null
-                      : () async {
-                          await activityProvider.booking(reserveInfo);
-                          if (!context.mounted) return;
-                          Navigator.of(context).pop();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  'Booking successful!',
-                                  style: TextStyle(fontWeight: .bold),
-                                ),
-                              ),
-                              duration: Duration(seconds: 3),
-                            ),
-                          );
-                        },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 16,
-                      horizontal: 32,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: (dayCount == 0) ? Colors.grey : primaryColor,
-                    ),
-                    child: const Text(
-                      'Reserve now!',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: .bold,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              children: [_total(), _reserveButton(activityProvider, context)],
             ),
           );
         },
+      ),
+    );
+  }
+
+  Row _total() {
+    return Row(
+      children: [
+        const Icon(Icons.monetization_on_outlined),
+        const SizedBox(width: 8),
+        Text(
+          'Total:   ${widget.room.giaTien * dayCount}\$',
+          style: const TextStyle(fontWeight: .bold, fontSize: 18),
+        ),
+      ],
+    );
+  }
+
+  GestureDetector _reserveButton(
+    ActivityProvider activityProvider,
+    BuildContext context,
+  ) {
+    return GestureDetector(
+      onTap: (dayCount == 0)
+          ? null
+          : () async {
+              await activityProvider.booking(reserveInfo);
+              if (!context.mounted) return;
+              Navigator.of(context).pop();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      'Booking successful!',
+                      style: TextStyle(fontWeight: .bold),
+                    ),
+                  ),
+                  duration: Duration(seconds: 3),
+                ),
+              );
+            },
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 32),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: (dayCount == 0) ? Colors.grey : primaryColor,
+        ),
+        child: const Text(
+          'Reserve now!',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 16,
+            fontWeight: .bold,
+          ),
+        ),
       ),
     );
   }

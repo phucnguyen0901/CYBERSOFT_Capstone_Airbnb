@@ -1,12 +1,13 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/screens/room_detail/widgets/floatting_bottom_bar.dart';
-import 'package:airbnb_cybersoft/screens/room_detail/widgets/review_container.dart';
-import 'package:airbnb_cybersoft/screens/room_detail/widgets/room_bedroom.dart';
-import 'package:airbnb_cybersoft/screens/room_detail/widgets/room_conveniences.dart';
-import 'package:airbnb_cybersoft/screens/explore/widgets/room_location.dart';
-import 'package:airbnb_cybersoft/utils/divider_widget.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/review_area.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/bedroom_area.dart';
+import 'package:airbnb_cybersoft/screens/room_detail/widgets/conveniences_area.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_location.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_image.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/divider_widget.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
-import 'package:airbnb_cybersoft/utils/svg_icon.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -38,17 +39,7 @@ class DetailScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          AspectRatio(
-            aspectRatio: 1,
-            child: Image.network(
-              room.hinhAnh,
-              fit: .fitHeight,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: Colors.grey[300],
-                child: const Center(child: Icon(Icons.image_not_supported)),
-              ),
-            ),
-          ),
+          RoomImage(room: room),
           const SizedBox(height: 24),
           Padding(
             padding: const EdgeInsets.all(16),
@@ -61,11 +52,11 @@ class DetailScreen extends StatelessWidget {
                 const DividerWidget(),
                 Text(room.moTa),
                 const DividerWidget(),
-                RoomBedroom(room: room),
+                BedroomArea(room: room),
                 const DividerWidget(),
-                RoomConveniences(room: room),
+                ConveniencesArea(room: room),
                 const DividerWidget(),
-                ReviewContainer(maPhong: room.id!),
+                ReviewArea(maPhong: room.id!),
                 const DividerWidget(),
                 _notice(),
                 const SizedBox(height: 80),

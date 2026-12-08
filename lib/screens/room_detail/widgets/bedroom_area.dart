@@ -1,10 +1,10 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
-import 'package:airbnb_cybersoft/utils/svg_icon.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/svg_icon.dart';
 import 'package:flutter/material.dart';
 
-class RoomBedroom extends StatelessWidget {
-  const RoomBedroom({super.key, required this.room});
+class BedroomArea extends StatelessWidget {
+  const BedroomArea({super.key, required this.room});
 
   final PhongViewModel room;
 

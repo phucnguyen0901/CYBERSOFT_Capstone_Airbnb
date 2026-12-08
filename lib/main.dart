@@ -6,7 +6,7 @@ import 'package:airbnb_cybersoft/screens/profile/screens/profile_screen.dart';
 import 'package:airbnb_cybersoft/screens/profile/screens/register_screen.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:airbnb_cybersoft/utils/secure_storage.dart';
-import 'package:airbnb_cybersoft/utils/svg_icon.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/svg_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';

@@ -8,15 +8,15 @@ import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class ReviewContainer extends StatefulWidget {
-  const ReviewContainer({super.key, required this.maPhong});
+class ReviewArea extends StatefulWidget {
+  const ReviewArea({super.key, required this.maPhong});
   final int maPhong;
 
   @override
-  State<ReviewContainer> createState() => _ReviewContainerState();
+  State<ReviewArea> createState() => _ReviewArea();
 }
 
-class _ReviewContainerState extends State<ReviewContainer> {
+class _ReviewArea extends State<ReviewArea> {
   List<ModelBinhLuanTheoPhong> comments = [];
   final int maxCount = 10;
 
@@ -48,10 +48,11 @@ class _ReviewContainerState extends State<ReviewContainer> {
   Widget build(BuildContext context) {
     var revComments = comments.reversed.toList();
     return Column(
+      crossAxisAlignment: .start,
       children: [
         _header(revComments),
         const SizedBox(height: 16),
-        _mainContainer(revComments),
+        _body(revComments),
         const SizedBox(height: 16),
         _rateButton(context),
       ],
@@ -98,7 +99,7 @@ class _ReviewContainerState extends State<ReviewContainer> {
     );
   }
 
-  Widget _mainContainer(List<ModelBinhLuanTheoPhong> revComments) {
+  SizedBox _body(List<ModelBinhLuanTheoPhong> revComments) {
     return SizedBox(
       height: 260,
       child: (comments.isEmpty)
@@ -131,7 +132,7 @@ class _ReviewContainerState extends State<ReviewContainer> {
     return (revComments.isEmpty)
         ? const Text(
             'This place has no reviews yet!',
-            style: TextStyle(fontSize: titleFontSize),
+            style: TextStyle(fontSize: titleFontSize, fontWeight: .bold),
           )
         : Row(
             children: [

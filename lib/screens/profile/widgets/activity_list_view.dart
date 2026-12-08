@@ -1,7 +1,6 @@
 import 'package:airbnb_cybersoft/providers/activity_provider.dart';
 import 'package:airbnb_cybersoft/providers/user_provider.dart';
-import 'package:airbnb_cybersoft/screens/room_detail/detail_screen.dart';
-import 'package:airbnb_cybersoft/utils/svg_icon.dart';
+import 'package:airbnb_cybersoft/screens/profile/widgets/activity_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -20,13 +19,6 @@ class _ActivityListViewState extends State<ActivityListView> {
     final maNguoiDung = userProvider.user.id!;
     final activityProvider = context.read<ActivityProvider>();
     activityProvider.getActivities(maNguoiDung);
-  }
-
-  String dateTime(String dtString) {
-    int y = DateTime.parse(dtString).year;
-    int m = DateTime.parse(dtString).month;
-    int d = DateTime.parse(dtString).day;
-    return '$d-$m-$y';
   }
 
   @override
@@ -53,101 +45,7 @@ class _ActivityListViewState extends State<ActivityListView> {
             itemBuilder: (context, index) {
               final reserveInfo = activities[index];
               final room = rooms[index];
-              return GestureDetector(
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => DetailScreen(room: room),
-                  ),
-                ),
-                child: SizedBox(
-                  child: Column(
-                    mainAxisSize: .min,
-                    crossAxisAlignment: .start,
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadiusGeometry.circular(24),
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: Image.network(
-                            room.hinhAnh,
-                            fit: .cover,
-                            errorBuilder: (context, error, stackTrace) =>
-                                Container(
-                                  color: Colors.grey[300],
-                                  child: const Center(
-                                    child: Icon(Icons.image_not_supported),
-                                  ),
-                                ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        crossAxisAlignment: .start,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              room.tenPhong,
-                              style: const TextStyle(fontWeight: .bold),
-                              maxLines: 2,
-                              overflow: .ellipsis,
-                            ),
-                          ),
-                          const SizedBox(width: 32),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          normalSvgIcon(
-                            assetName:
-                                'assets/icons/detail_room_icon/Calendar-2.svg',
-                            size: 20,
-                            padding: 0,
-                            color: Colors.grey,
-                          ),
-                          const SizedBox(width: 8),
-                          Row(
-                            children: [
-                              Text(
-                                dateTime(reserveInfo.ngayDen),
-                                style: const TextStyle(color: Colors.grey),
-                              ),
-                              const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 8),
-                                child: Icon(
-                                  Icons.arrow_right_alt_rounded,
-                                  color: Colors.grey,
-                                ),
-                              ),
-                              Text(
-                                dateTime(reserveInfo.ngayDi),
-                                style: const TextStyle(color: Colors.grey),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.people_outlined,
-                            color: Colors.grey,
-                            size: 20,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '${reserveInfo.soLuongKhach.toString()} guest(s)',
-                            style: const TextStyle(color: Colors.grey),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 48),
-                    ],
-                  ),
-                ),
-              );
+              return ActivityTile(room: room, reserveInfo: reserveInfo);
             },
           );
   }

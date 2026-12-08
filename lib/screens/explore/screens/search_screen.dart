@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:airbnb_cybersoft/models/location_model.dart';
-import 'package:airbnb_cybersoft/screens/explore/screens/rooms_by_location.dart';
+import 'package:airbnb_cybersoft/screens/explore/screens/explore_at_location.dart';
 import 'package:airbnb_cybersoft/services/location_service.dart';
-import 'package:airbnb_cybersoft/utils/svg_icon.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -138,7 +138,7 @@ class _SearchScreenState extends State<SearchScreen> {
         Navigator.of(context).push(
           MaterialPageRoute(
             builder: (context) =>
-                RoomsByLocation(maViTri: item.id!, diaChi: diaChi),
+                ExploreAtLocation(maViTri: item.id!, diaChi: diaChi),
           ),
         );
       },

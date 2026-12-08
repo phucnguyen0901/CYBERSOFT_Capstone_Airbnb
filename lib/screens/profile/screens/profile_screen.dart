@@ -3,7 +3,7 @@ import 'package:airbnb_cybersoft/providers/user_provider.dart';
 import 'package:airbnb_cybersoft/screens/profile/screens/profile_detail_screen.dart';
 import 'package:airbnb_cybersoft/screens/profile/widgets/activity_list_view.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
-import 'package:airbnb_cybersoft/utils/divider_widget.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/divider_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

@@ -1,11 +1,11 @@
 import 'package:airbnb_cybersoft/models/room_model.dart';
 import 'package:airbnb_cybersoft/screens/room_detail/detail_screen.dart';
-import 'package:airbnb_cybersoft/screens/explore/widgets/room_location.dart';
+import 'package:airbnb_cybersoft/screens/shared_widget/room_location.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:flutter/material.dart';
 
-class RoomsTileView extends StatelessWidget {
-  const RoomsTileView({super.key, required this.room});
+class RoomTile extends StatelessWidget {
+  const RoomTile({super.key, required this.room});
   final PhongViewModel room;
 
   @override
