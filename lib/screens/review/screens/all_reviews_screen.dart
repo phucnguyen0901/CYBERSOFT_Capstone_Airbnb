@@ -23,23 +23,25 @@ class AllReviews extends StatelessWidget {
           ],
         ),
       ),
-      body: ListView.builder(
-        itemCount: comments.length,
-        padding: EdgeInsets.symmetric(vertical: 16),
-        shrinkWrap: true,
-        itemBuilder: (context, index) {
-          final comment = comments[index];
-          return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-            child: Column(
-              children: [
-                CommentContent(comment: comment, allowScroll: false),
-                const SizedBox(height: 32),
-                const Divider(),
-              ],
-            ),
-          );
-        },
+      body: SafeArea(
+        child: ListView.builder(
+          itemCount: comments.length,
+          padding: EdgeInsets.symmetric(vertical: 16),
+          shrinkWrap: true,
+          itemBuilder: (context, index) {
+            final comment = comments[index];
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+              child: Column(
+                children: [
+                  CommentContent(comment: comment, allowScroll: false),
+                  const SizedBox(height: 32),
+                  const Divider(),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

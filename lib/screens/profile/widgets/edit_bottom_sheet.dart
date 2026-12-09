@@ -1,5 +1,6 @@
 import 'package:airbnb_cybersoft/models/user_model.dart';
 import 'package:airbnb_cybersoft/providers/user_provider.dart';
+import 'package:airbnb_cybersoft/screens/profile/widgets/user_avatar.dart';
 import 'package:airbnb_cybersoft/utils/validation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -17,7 +18,6 @@ class _EditBottomSheetState extends State<EditBottomSheet> {
   late final TextEditingController _emailController;
   late final TextEditingController _phoneController;
   late final TextEditingController _birthdayController;
-  late final String _currentAvatar;
   late bool? _gender;
 
   final _formKey = GlobalKey<FormState>();
@@ -25,7 +25,6 @@ class _EditBottomSheetState extends State<EditBottomSheet> {
 
   @override
   void initState() {
-    _currentAvatar = widget.user.avatar!;
     _nameController = TextEditingController(text: widget.user.name);
     _emailController = TextEditingController(text: widget.user.email);
     _phoneController = TextEditingController(text: widget.user.phone);
@@ -76,6 +75,7 @@ class _EditBottomSheetState extends State<EditBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    var user = widget.user;
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -83,7 +83,10 @@ class _EditBottomSheetState extends State<EditBottomSheet> {
           children: [
             _header(context),
             const Divider(),
-            _avatar(),
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: UserAvatar(user: user, avtRadius: 100),
+            ),
             const SizedBox(height: 32),
             Form(
               key: _formKey,
@@ -149,24 +152,6 @@ class _EditBottomSheetState extends State<EditBottomSheet> {
     );
   }
 
-  SizedBox _avatar() {
-    return SizedBox(
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 8),
-        child: CircleAvatar(
-          radius: 100,
-          backgroundImage: NetworkImage(_currentAvatar),
-          onBackgroundImageError: (exception, stackTrace) {
-            Container(
-              color: Colors.grey,
-              child: Icon(Icons.image_not_supported),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
   SizedBox _buildEditTile({
     required String label,
     required TextEditingController controller,
@@ -212,11 +197,7 @@ class _EditBottomSheetState extends State<EditBottomSheet> {
           Expanded(child: const SizedBox()),
           RadioGroup(
             groupValue: _gender,
-            onChanged: (newValue) {
-              setState(() {
-                _gender = newValue;
-              });
-            },
+            onChanged: (newValue) => setState(() => _gender = newValue),
             child: Row(
               children: [
                 Radio(value: true),

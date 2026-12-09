@@ -19,7 +19,7 @@ Future<void> main() async {
 
   SystemChrome.setEnabledSystemUIMode(.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
+    SystemUiOverlayStyle.light.copyWith(
       systemStatusBarContrastEnforced: false,
       statusBarColor: Colors.transparent,
       statusBarBrightness: .light,

@@ -30,16 +30,18 @@ class _ReservationScreenState extends State<ReservationScreen> {
     final maPhong = widget.room.id;
     return Scaffold(
       appBar: AppBar(leading: const BackButton()),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            _pickDate(),
-            const SizedBox(height: 16),
-            DateView(range: range, dayCount: countDay(range)),
-            const SizedBox(height: 32),
-            _countGuest(),
-          ],
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              _pickDate(),
+              const SizedBox(height: 16),
+              DateView(range: range, dayCount: countDay(range)),
+              const SizedBox(height: 32),
+              _countGuest(),
+            ],
+          ),
         ),
       ),
       bottomSheet: ReservationBottomBar(

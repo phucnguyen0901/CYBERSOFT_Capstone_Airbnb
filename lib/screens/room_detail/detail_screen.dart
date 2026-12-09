@@ -42,26 +42,28 @@ class DetailScreen extends StatelessWidget {
         children: [
           RoomImage(room: room),
           const SizedBox(height: 24),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                RoomName(room: room, textSize: titleFontSize),
-                const SizedBox(height: 16),
-                RoomLocation(room: room),
-                const DividerWidget(),
-                Text(room.moTa),
-                const DividerWidget(),
-                BedroomArea(room: room),
-                const DividerWidget(),
-                ConveniencesArea(room: room),
-                const DividerWidget(),
-                ReviewArea(maPhong: room.id!),
-                const DividerWidget(),
-                _notice(),
-                const SizedBox(height: 80),
-              ],
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  RoomName(room: room, textSize: titleFontSize),
+                  const SizedBox(height: 16),
+                  RoomLocation(room: room),
+                  const DividerWidget(),
+                  Text(room.moTa),
+                  const DividerWidget(),
+                  BedroomArea(room: room),
+                  const DividerWidget(),
+                  ConveniencesArea(room: room),
+                  const DividerWidget(),
+                  ReviewArea(maPhong: room.id!),
+                  const DividerWidget(),
+                  _notice(),
+                  const SizedBox(height: 80),
+                ],
+              ),
             ),
           ),
         ],

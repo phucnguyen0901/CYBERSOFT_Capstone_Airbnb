@@ -2,6 +2,7 @@ import 'package:airbnb_cybersoft/models/user_model.dart';
 import 'package:airbnb_cybersoft/providers/auth_provider.dart';
 import 'package:airbnb_cybersoft/providers/user_provider.dart';
 import 'package:airbnb_cybersoft/screens/profile/widgets/edit_bottom_sheet.dart';
+import 'package:airbnb_cybersoft/screens/profile/widgets/user_avatar.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/divider_widget.dart';
 import 'package:airbnb_cybersoft/utils/secure_storage.dart';
@@ -23,8 +24,8 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
 
   @override
   void initState() {
-    super.initState();
     _fetchUser();
+    super.initState();
   }
 
   Future<void> _fetchUser() async {
@@ -68,6 +69,25 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
     }
   }
 
+  void _showEditBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      isScrollControlled: true,
+      useSafeArea: true,
+      context: context,
+      builder: (context) {
+        final screenHeight = MediaQuery.sizeOf(context).height;
+        final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+        return SizedBox(
+          height: screenHeight,
+          child: Padding(
+            padding: EdgeInsets.only(bottom: bottomInset),
+            child: EditBottomSheet(user: user!),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final userProvider = context.watch<UserProvider>();
@@ -82,7 +102,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                _heading(user),
+                _header(user),
                 const DividerWidget(),
                 normalSvgIcon(
                   assetName: 'assets/icons/detail_room_icon/Verification.svg',
@@ -163,18 +183,11 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
     );
   }
 
-  Column _heading(ThongTinNguoiDung user) {
+  Column _header(ThongTinNguoiDung user) {
     return Column(
       crossAxisAlignment: .start,
       children: [
-        CircleAvatar(
-          radius: 65,
-          backgroundImage: NetworkImage(user.avatar!),
-          onBackgroundImageError: (exception, stackTrace) => Container(
-            color: Colors.grey,
-            child: Icon(Icons.image_not_supported),
-          ),
-        ),
+        UserAvatar(user: user, avtRadius: 65),
         const SizedBox(height: 16),
         Text(
           user.name,
@@ -208,21 +221,6 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
         ),
       ],
       actionsPadding: EdgeInsets.only(right: 8),
-    );
-  }
-
-  void _showEditBottomSheet(BuildContext context) {
-    showModalBottomSheet(
-      isScrollControlled: true,
-      useSafeArea: true,
-      context: context,
-      builder: (context) {
-        final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-        return Padding(
-          padding: EdgeInsets.only(bottom: bottomInset),
-          child: EditBottomSheet(user: user!),
-        );
-      },
     );
   }
 }

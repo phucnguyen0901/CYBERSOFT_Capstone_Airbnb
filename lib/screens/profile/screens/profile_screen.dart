@@ -2,6 +2,7 @@ import 'package:airbnb_cybersoft/models/user_model.dart';
 import 'package:airbnb_cybersoft/providers/user_provider.dart';
 import 'package:airbnb_cybersoft/screens/profile/screens/profile_detail_screen.dart';
 import 'package:airbnb_cybersoft/screens/profile/widgets/activity_list_view.dart';
+import 'package:airbnb_cybersoft/screens/profile/widgets/user_avatar.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
 import 'package:airbnb_cybersoft/screens/shared_widget/divider_widget.dart';
 import 'package:flutter/material.dart';
@@ -51,14 +52,7 @@ class _ProfileScreen extends State<ProfileScreen> {
         crossAxisAlignment: .start,
         children: [
           const SizedBox(height: 16),
-          CircleAvatar(
-            radius: 35,
-            backgroundImage: NetworkImage(user.avatar!),
-            onBackgroundImageError: (exception, stackTrace) => Container(
-              color: Colors.grey,
-              child: const Icon(Icons.image_not_supported),
-            ),
-          ),
+          UserAvatar(user: user),
           const SizedBox(height: 16),
           Text(
             user.name,

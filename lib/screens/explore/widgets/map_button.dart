@@ -4,7 +4,7 @@ class MapButton extends StatelessWidget {
   const MapButton({super.key});
 
   @override
-  InkWell build(BuildContext context) {
+  Widget build(BuildContext context) {
     return InkWell(
       onTap: () {},
       child: Container(
