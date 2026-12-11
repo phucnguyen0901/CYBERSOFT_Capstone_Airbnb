@@ -35,27 +35,33 @@ class _ActivityGridView extends State<ActivityGridView> {
               ),
             ),
           )
-        : GridView.builder(
-            physics: NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 400,
-              childAspectRatio: 0.68,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 16,
+        : Directionality(
+            textDirection: TextDirection.rtl,
+            child: GridView.builder(
+              physics: NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 400,
+                childAspectRatio: 0.68,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 16,
+              ),
+              shrinkWrap: true,
+              reverse: true,
+              padding: const EdgeInsets.all(16),
+              itemCount: activities.length,
+              itemBuilder: (context, index) {
+                final reserveInfo = activities[index];
+                final room = rooms[index];
+                return Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: ActivityTile(
+                    room: room,
+                    reserveInfo: reserveInfo,
+                    spacing: 0,
+                  ),
+                );
+              },
             ),
-            shrinkWrap: true,
-            reverse: true,
-            padding: const EdgeInsets.all(16),
-            itemCount: activities.length,
-            itemBuilder: (context, index) {
-              final reserveInfo = activities[index];
-              final room = rooms[index];
-              return ActivityTile(
-                room: room,
-                reserveInfo: reserveInfo,
-                spacing: 0,
-              );
-            },
           );
   }
 }

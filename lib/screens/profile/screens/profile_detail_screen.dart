@@ -82,7 +82,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
           height: screenHeight,
           child: Padding(
             padding: EdgeInsets.only(bottom: bottomInset),
-            child: EditBottomSheet(user: user!),
+            child: EditBottomSheet(),
           ),
         );
       },

@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:airbnb_cybersoft/models/user_model.dart';
 import 'package:airbnb_cybersoft/providers/user_provider.dart';
 import 'package:airbnb_cybersoft/screens/profile/widgets/user_avatar.dart';
 import 'package:airbnb_cybersoft/utils/secure_storage.dart';
@@ -10,8 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 class EditBottomSheet extends StatefulWidget {
-  const EditBottomSheet({super.key, required this.user});
-  final ThongTinNguoiDung user;
+  const EditBottomSheet({super.key});
 
   @override
   State<EditBottomSheet> createState() => _EditBottomSheetState();
@@ -32,11 +30,12 @@ class _EditBottomSheetState extends State<EditBottomSheet> {
 
   @override
   void initState() {
-    _nameController = TextEditingController(text: widget.user.name);
-    _emailController = TextEditingController(text: widget.user.email);
-    _phoneController = TextEditingController(text: widget.user.phone);
-    _birthdayController = TextEditingController(text: widget.user.birthday);
-    _gender = widget.user.gender;
+    final user = context.read<UserProvider>().user;
+    _nameController = TextEditingController(text: user.name);
+    _emailController = TextEditingController(text: user.email);
+    _phoneController = TextEditingController(text: user.phone);
+    _birthdayController = TextEditingController(text: user.birthday);
+    _gender = user.gender;
     super.initState();
   }
 
