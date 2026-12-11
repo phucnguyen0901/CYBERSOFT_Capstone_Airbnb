@@ -11,7 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class ProfileDetailScreen extends StatefulWidget {
-  const ProfileDetailScreen({super.key});
+  const ProfileDetailScreen({super.key, this.popOnLogout = true});
+  final bool popOnLogout;
 
   @override
   State<ProfileDetailScreen> createState() => _ProfileDetailScreenState();
@@ -55,7 +56,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
       await clearToken();
       await clearUserInfo();
       if (!mounted) return;
-      Navigator.of(context).pop();
+      if (widget.popOnLogout) Navigator.of(context).pop();
       authProvider.setLogout();
     } catch (error) {
       if (mounted) {
