@@ -34,8 +34,6 @@ Future<void> main() async {
   final token = await getAccessToken();
   final user = await getUserInfo();
 
-  debugPrint('token: $token');
-
   if (token != null && user != null) {
     authProvider.setLogin(token);
     userProvider.loadUser(user);
