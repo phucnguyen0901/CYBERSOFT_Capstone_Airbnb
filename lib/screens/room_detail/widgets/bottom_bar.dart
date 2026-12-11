@@ -14,59 +14,57 @@ class BottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authProvider = context.watch<AuthProvider>();
-    return SafeArea(
-      child: BottomSheet(
-        onClosing: () {},
-        enableDrag: false,
-        backgroundColor: Colors.grey[100],
-        builder: (context) {
-          return Padding(
-            padding: const EdgeInsetsGeometry.symmetric(
-              horizontal: 16,
-              vertical: 8,
-            ),
-            child: Row(
-              mainAxisAlignment: .spaceBetween,
-              children: [
-                RoomPrice(room: room, textColor: Colors.black, textSize: 18),
-                GestureDetector(
-                  onTap: () {
-                    if (authProvider.isLogin == true) {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => ReservationScreen(room: room),
-                        ),
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context)
-                          .showSnackBar(_errorSnackBar());
-                    }
-                  },
-
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 16,
-                      horizontal: 48,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: primaryColor,
-                    ),
-                    child: const Text(
-                      'Reserve',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: .bold,
+    return BottomSheet(
+      onClosing: () {},
+      enableDrag: false,
+      backgroundColor: Colors.grey[100],
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsetsGeometry.symmetric(
+            horizontal: 16,
+            vertical: 8,
+          ),
+          child: Row(
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              RoomPrice(room: room, textColor: Colors.black, textSize: 18),
+              GestureDetector(
+                onTap: () {
+                  if (authProvider.isLogin == true) {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => ReservationScreen(room: room),
                       ),
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(_errorSnackBar());
+                  }
+                },
+
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 16,
+                    horizontal: 48,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: primaryColor,
+                  ),
+                  child: const Text(
+                    'Reserve',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: .bold,
                     ),
                   ),
                 ),
-              ],
-            ),
-          );
-        },
-      ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 

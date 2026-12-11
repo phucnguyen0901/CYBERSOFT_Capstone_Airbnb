@@ -33,21 +33,45 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var currentWidth = MediaQuery.sizeOf(context).width;
     return DefaultTabController(
       length: tabBarItems.length,
       child: Scaffold(
         appBar: _appBar(),
         floatingActionButton: MapButton(),
-        body: ListView.builder(
-          physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.all(16),
-          itemCount: rooms.length,
-          itemBuilder: (context, index) {
-            var room = rooms[index];
-            return RoomTile(room: room);
-          },
+        body: SafeArea(
+          child: (currentWidth < 650) ? _compactView() : _largeView(),
         ),
       ),
+    );
+  }
+
+  GridView _largeView() {
+    return GridView.builder(
+      padding: EdgeInsets.all(16),
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 400,
+        mainAxisSpacing: 16,
+        crossAxisSpacing: 24,
+        childAspectRatio: 0.68,
+      ),
+      itemCount: rooms.length,
+      itemBuilder: (context, index) {
+        var room = rooms[index];
+        return RoomTile(room: room, spacing: 0);
+      },
+    );
+  }
+
+  ListView _compactView() {
+    return ListView.builder(
+      physics: const BouncingScrollPhysics(),
+      padding: EdgeInsets.all(16),
+      itemCount: rooms.length,
+      itemBuilder: (context, index) {
+        var room = rooms[index];
+        return RoomTile(room: room);
+      },
     );
   }
 

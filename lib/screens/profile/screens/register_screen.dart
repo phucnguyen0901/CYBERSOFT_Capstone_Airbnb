@@ -10,112 +10,6 @@ import 'package:provider/provider.dart';
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: primaryColor,
-      body: Column(
-        children: [
-          AspectRatio(
-            aspectRatio: 3 / 2,
-            child: Padding(
-              padding: const EdgeInsets.all(64),
-              child: SvgPicture.asset(
-                'assets/icons/navbar_icon/app_icon.svg',
-                colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(32),
-                  topRight: Radius.circular(32),
-                ),
-              ),
-              child: Column(
-                children: [
-                  const SizedBox(height: 48),
-                  const Text(
-                    'Welcome to',
-                    style: TextStyle(fontSize: titleFontSize),
-                  ),
-                  const Text(
-                    'Airbnb Cybersoft',
-                    style: TextStyle(
-                      fontSize: headerFontSized,
-                      fontWeight: .bold,
-                      // color: primaryColor,
-                    ),
-                  ),
-                  const SizedBox(height: 48),
-                  InkWell(
-                    onTap: () {
-                      _bottomSheetModal(context, AuthMode.signIn);
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: primaryColor),
-                        color: primaryColor,
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 32,
-                        vertical: 16,
-                      ),
-                      child: const Text(
-                        'Sign in to continue',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: .bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 80, vertical: 8),
-                    child: Divider(),
-                  ),
-                  const Text(
-                    'Don\'t have an account?',
-                    style: TextStyle(fontSize: 14, color: Colors.grey),
-                  ),
-                  const SizedBox(height: 8),
-                  InkWell(
-                    onTap: () {
-                      _bottomSheetModal(context, AuthMode.signUp);
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 32,
-                        vertical: 16,
-                      ),
-                      child: const Text(
-                        'Sign up for today',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: .bold,
-                          color: Colors.black,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   void _bottomSheetModal(BuildContext context, AuthMode mode) {
     showModalBottomSheet<void>(
       useSafeArea: true,
@@ -154,5 +48,130 @@ class RegisterScreen extends StatelessWidget {
 
     userProvider.loadUser(session.user);
     authProvider.setLogin(session.token);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var currentWidth = MediaQuery.sizeOf(context).width;
+    return Scaffold(
+      backgroundColor: primaryColor,
+      body: (currentWidth < 650) ? _compactView(context) : _largeView(context),
+    );
+  }
+
+  Row _largeView(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(flex: 2, child: _appImage(aspectRatio: 3 / 4)),
+        Expanded(
+          flex: 3,
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: ClipRRect(
+              borderRadius: .circular(32),
+              child: _screenContent(context),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Column _compactView(BuildContext context) => Column(
+    children: [
+      _appImage(),
+      Expanded(child: _screenContent(context)),
+    ],
+  );
+
+  Widget _screenContent(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          topLeft: .circular(32),
+          topRight: .circular(32),
+        ),
+      ),
+      child: Column(
+        mainAxisAlignment: .center,
+        children: [
+          // const SizedBox(height: 48),
+          const Text('Welcome to', style: TextStyle(fontSize: titleFontSize)),
+          const Text(
+            'Airbnb Cybersoft',
+            style: TextStyle(
+              fontSize: headerFontSized,
+              fontWeight: .bold,
+              // color: primaryColor,
+            ),
+          ),
+          const SizedBox(height: 48),
+          InkWell(
+            onTap: () {
+              _bottomSheetModal(context, AuthMode.signIn);
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: primaryColor),
+                color: primaryColor,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+              child: const Text(
+                'Sign in to continue',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: .bold,
+                ),
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 80, vertical: 8),
+            child: Divider(),
+          ),
+          const Text(
+            'Don\'t have an account?',
+            style: TextStyle(fontSize: 14, color: Colors.grey),
+          ),
+          const SizedBox(height: 8),
+          InkWell(
+            onTap: () {
+              _bottomSheetModal(context, AuthMode.signUp);
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+              child: const Text(
+                'Sign up for today',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: .bold,
+                  color: Colors.black,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  AspectRatio _appImage({double aspectRatio = 3 / 2}) {
+    return AspectRatio(
+      aspectRatio: aspectRatio,
+      child: Padding(
+        padding: const EdgeInsets.all(64),
+        child: SvgPicture.asset(
+          'assets/icons/navbar_icon/app_icon.svg',
+          colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
+        ),
+      ),
+    );
   }
 }

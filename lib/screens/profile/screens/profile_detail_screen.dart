@@ -132,23 +132,25 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> {
                   children: [
                     const Icon(Icons.translate),
                     const SizedBox(width: 16),
-                    Column(
-                      crossAxisAlignment: .start,
-                      children: [
-                        const Text(
-                          'Some info is shown in it\'s original language.',
-                          maxLines: 2,
-                        ),
-
-                        TextButton(
-                          onPressed: () {},
-                          style: TextButton.styleFrom(padding: .zero),
-                          child: const Text(
-                            'Translate',
-                            style: TextStyle(decoration: .underline),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: .start,
+                        children: [
+                          const Text(
+                            'Some info is shown in it\'s original language.',
+                            maxLines: 2,
                           ),
-                        ),
-                      ],
+
+                          TextButton(
+                            onPressed: () {},
+                            style: TextButton.styleFrom(padding: .zero),
+                            child: const Text(
+                              'Translate',
+                              style: TextStyle(decoration: .underline),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),

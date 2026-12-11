@@ -35,9 +35,36 @@ class _ExploreAtLocation extends State<ExploreAtLocation> {
 
   @override
   Widget build(BuildContext context) {
+    var currentWidth = MediaQuery.sizeOf(context).width;
     return Scaffold(
       appBar: _appBar(),
-      body: Padding(
+      body: (currentWidth < 650) ? _compactView() : _largeView(),
+      // body: _compactView(),
+    );
+  }
+
+  SafeArea _largeView() {
+    return SafeArea(
+      child: GridView.builder(
+        padding: EdgeInsets.all(16),
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 400,
+          childAspectRatio: 0.68,
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+        ),
+        itemCount: rooms.length,
+        itemBuilder: (context, index) {
+          var room = rooms[index];
+          return RoomTile(room: room, spacing: 0);
+        },
+      ),
+    );
+  }
+
+  SafeArea _compactView() {
+    return SafeArea(
+      child: Padding(
         padding: const EdgeInsets.only(top: 8),
         child: ListView.builder(
           physics: const BouncingScrollPhysics(),

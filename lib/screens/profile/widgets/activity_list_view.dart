@@ -25,7 +25,6 @@ class _ActivityListViewState extends State<ActivityListView> {
   Widget build(BuildContext context) {
     final activities = context.watch<ActivityProvider>().activities;
     final rooms = context.watch<ActivityProvider>().rooms;
-
     return (rooms.isEmpty)
         ? Padding(
             padding: const EdgeInsets.symmetric(vertical: 100, horizontal: 16),
@@ -40,8 +39,8 @@ class _ActivityListViewState extends State<ActivityListView> {
             physics: NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             reverse: true,
-            itemCount: activities.length,
             padding: const EdgeInsets.all(16),
+            itemCount: activities.length,
             itemBuilder: (context, index) {
               final reserveInfo = activities[index];
               final room = rooms[index];

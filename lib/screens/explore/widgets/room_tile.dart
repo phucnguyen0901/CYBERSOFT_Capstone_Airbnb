@@ -7,8 +7,9 @@ import 'package:airbnb_cybersoft/screens/shared_widget/room_price.dart';
 import 'package:flutter/material.dart';
 
 class RoomTile extends StatelessWidget {
-  const RoomTile({super.key, required this.room});
+  const RoomTile({super.key, required this.room, this.spacing = 48});
   final PhongViewModel room;
+  final double spacing;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +33,7 @@ class RoomTile extends StatelessWidget {
             RoomLocation(room: room, color: Colors.grey),
             const SizedBox(height: 4),
             RoomPrice(room: room),
-            const SizedBox(height: 48),
+            SizedBox(height: spacing),
           ],
         ),
       ),

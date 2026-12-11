@@ -17,10 +17,11 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var currentWidth = MediaQuery.sizeOf(context).width;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: _appBar(context),
-      body: _mainBody(),
+      body: (currentWidth < 650) ? _compactView() : _largeView(),
       bottomSheet: BottomBar(room: room),
     );
   }
@@ -35,14 +36,75 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
-  SingleChildScrollView _mainBody() {
+  Widget _largeView() {
+    return Row(
+      crossAxisAlignment: .start,
+      children: [
+        Expanded(
+          flex: 3,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                RoomImage(room: room),
+                const SizedBox(height: 16),
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 16),
+                    child: Column(
+                      crossAxisAlignment: .start,
+                      children: [
+                        RoomName(room: room),
+                        const SizedBox(height: 16),
+                        RoomLocation(room: room),
+                        const DividerWidget(),
+                        Text(room.moTa),
+                        const SizedBox(height: 80),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          flex: 4,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: SafeArea(
+              top: false,
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  const SizedBox(height: 16),
+                  BedroomArea(room: room),
+                  const DividerWidget(),
+                  ConveniencesArea(room: room),
+                  const DividerWidget(),
+                  ReviewArea(maPhong: room.id!),
+                  const DividerWidget(),
+                  _notice(),
+                  const SizedBox(height: 80),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  SingleChildScrollView _compactView() {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: .start,
         children: [
           RoomImage(room: room),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
           SafeArea(
+            top: false,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(

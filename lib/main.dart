@@ -34,6 +34,8 @@ Future<void> main() async {
   final token = await getAccessToken();
   final user = await getUserInfo();
 
+  debugPrint('token: $token');
+
   if (token != null && user != null) {
     authProvider.setLogin(token);
     userProvider.loadUser(user);
@@ -90,19 +92,14 @@ class _AirbnbAppState extends State<AirbnbApp> {
         dividerTheme: DividerThemeData(color: Colors.grey[300]),
       ),
       home: Scaffold(
-        body: SafeArea(
-          child: IndexedStack(
-            index: _navIndex,
-            children: [
-              ExploreScreen(),
-              // Center(),
-              // Center(),
-              // Center(),
-              authProvider.isLogin
-                  ? const ProfileScreen()
-                  : const RegisterScreen(),
-            ],
-          ),
+        body: IndexedStack(
+          index: _navIndex,
+          children: [
+            ExploreScreen(),
+            authProvider.isLogin
+                ? const ProfileScreen()
+                : const RegisterScreen(),
+          ],
         ),
         bottomNavigationBar: _navigationBar(),
       ),

@@ -40,4 +40,19 @@ class UserProvider extends ChangeNotifier {
     await saveUserInfo(user: result.user);
     loadUser(result.user);
   }
+
+  Future<void> uploadAvatar({
+    required String accessToken,
+    required String imagePath,
+  }) async {
+    final userId = _user?.id;
+
+    await UserService.uploadAvatar(
+      accessToken: accessToken,
+      imagePath: imagePath,
+    );
+    final result = await UserService.getUserInfoByID(userId!);
+    await saveUserInfo(user: result.user);
+    loadUser(result.user);
+  }
 }

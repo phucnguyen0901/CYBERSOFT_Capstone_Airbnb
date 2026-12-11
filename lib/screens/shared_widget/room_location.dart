@@ -44,7 +44,9 @@ class _RoomLocationState extends State<RoomLocation> {
           padding: 0,
         ),
         const SizedBox(width: 8),
-        Text(location, style: TextStyle(color: color)),
+        Expanded(
+          child: Text(location, style: TextStyle(color: color), maxLines: 2),
+        ),
       ],
     );
   }

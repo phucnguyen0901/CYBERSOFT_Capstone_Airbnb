@@ -11,10 +11,12 @@ class ActivityTile extends StatelessWidget {
     super.key,
     required this.room,
     required this.reserveInfo,
+    this.spacing = 48,
   });
 
   final PhongViewModel room;
   final DatPhongViewModel reserveInfo;
+  final double spacing;
 
   String dateTime(String dtString) {
     int y = DateTime.parse(dtString).year;
@@ -88,7 +90,7 @@ class ActivityTile extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 48),
+            SizedBox(height: spacing),
           ],
         ),
       ),

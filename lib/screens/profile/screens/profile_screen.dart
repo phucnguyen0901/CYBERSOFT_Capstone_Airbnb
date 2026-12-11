@@ -1,6 +1,7 @@
 import 'package:airbnb_cybersoft/models/user_model.dart';
 import 'package:airbnb_cybersoft/providers/user_provider.dart';
 import 'package:airbnb_cybersoft/screens/profile/screens/profile_detail_screen.dart';
+import 'package:airbnb_cybersoft/screens/profile/widgets/activity_grid_view.dart';
 import 'package:airbnb_cybersoft/screens/profile/widgets/activity_list_view.dart';
 import 'package:airbnb_cybersoft/screens/profile/widgets/user_avatar.dart';
 import 'package:airbnb_cybersoft/utils/constant.dart';
@@ -19,29 +20,76 @@ class _ProfileScreen extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<UserProvider>().user;
-
+    var currentWidth = MediaQuery.sizeOf(context).width;
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: .start,
-            children: [
-              const SizedBox(height: 16),
-              _header(user),
-              const DividerWidget(),
-              const Padding(
-                padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
-                child: Text(
-                  'Activity',
-                  style: TextStyle(fontSize: titleFontSize),
-                ),
-              ),
-              const SizedBox(height: 16),
-              const ActivityListView(),
-            ],
+      body: (currentWidth < 650)
+          ? _compactView(user)
+          : _largeView(currentWidth),
+    );
+  }
+
+  SafeArea _largeView(double currentWidth) {
+    return SafeArea(
+      child: Row(
+        children: [
+          Expanded(
+            flex: (currentWidth > 1000) ? 2 : 4,
+            child: ProfileDetailScreen(),
           ),
+          const SizedBox(width: 16),
+          Expanded(
+            flex: 4,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  _activityTag(paddingTop: 16),
+                  (currentWidth / 2 < 500)
+                      ? ActivityListView()
+                      : ActivityGridView(),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  SafeArea _compactView(ThongTinNguoiDung user) {
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            const SizedBox(height: 16),
+            _header(user),
+            const DividerWidget(),
+            _activityTag(),
+            const SizedBox(height: 16),
+            ActivityListView(),
+          ],
         ),
       ),
+    );
+  }
+
+  Column _activityTag({double paddingTop = 0}) {
+    return Column(
+      crossAxisAlignment: .start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(left: 16, top: paddingTop),
+          child: Text('Activity', style: TextStyle(fontSize: titleFontSize)),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 16),
+          child: Text(
+            'Your most recent activities',
+            style: TextStyle(color: Colors.grey),
+          ),
+        ),
+      ],
     );
   }
 

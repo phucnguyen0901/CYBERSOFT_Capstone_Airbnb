@@ -4,6 +4,8 @@ import 'package:http/http.dart' as http;
 
 import 'dart:convert';
 
+import 'package:http/http.dart';
+
 final apiDomain = dotenv.env['API_DOMAIN_URL'];
 final token = dotenv.env['CYBERSOFT_TOKEN'] ?? '';
 
@@ -56,27 +58,29 @@ class UserService {
     }
   }
 
-  static Future<ThongTinNguoiDung> uploadAvatar({
+  static Future<void> uploadAvatar({
     required String accessToken,
+    required String imagePath,
   }) async {
     final url = Uri.parse('$apiDomain/api/users/upload-avatar');
 
     try {
-      final response = await http.post(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-          'token': accessToken,
-          'tokenCybersoft': token,
-        },
+      var request = http.MultipartRequest('POST', url);
+      request.headers.addAll({'token': accessToken, 'tokenCybersoft': token});
+      request.files.add(
+        await http.MultipartFile.fromPath(
+          'formFile',
+          imagePath,
+          contentType: MediaType('image', 'jpeg'),
+        ),
       );
+
+      final response = await request.send();
       if (response.statusCode == 200 || response.statusCode == 201) {
-        var resBody = jsonDecode(response.body);
-        ThongTinNguoiDung result = ThongTinNguoiDung.fromMap(resBody);
-        return result;
+        await response.stream.bytesToString();
       } else {
         throw Exception(
-          'Failed: HTTP ${response.statusCode}; response: ${response.body}',
+          'Failed: HTTP ${response.statusCode}; response: ${await response.stream.bytesToString()}',
         );
       }
     } catch (err) {
