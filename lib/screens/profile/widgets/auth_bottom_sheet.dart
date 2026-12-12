@@ -74,81 +74,85 @@ class _AuthBottomSheetState extends State<AuthBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Column(
-        children: [
-          _buildHeader(),
-          const SizedBox(height: 32, child: Divider()),
-          Form(
-            key: _formKey,
-            child: Column(
-              spacing: 16,
-              children: [
-                if (_isSignUp)
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            _buildHeader(),
+            const SizedBox(height: 32, child: Divider()),
+            Form(
+              key: _formKey,
+              child: Column(
+                spacing: 16,
+                children: [
+                  if (_isSignUp)
+                    _buildTextField(
+                      controller: _userNameController,
+                      label: 'Your name',
+                      validator: requiredValidator,
+                    ),
+                  if (_isSignUp)
+                    _buildTextField(
+                      controller: _phoneController,
+                      keyboardType: .phone,
+                      label: 'Phone number',
+                      validator: requiredValidator,
+                    ),
                   _buildTextField(
-                    controller: _userNameController,
-                    label: 'Your name',
-                    validator: requiredValidator,
+                    controller: _emailController,
+                    keyboardType: .emailAddress,
+                    label: 'Email',
+                    validator: (input) => input!.isValidEmail()
+                        ? null
+                        : 'Check your email again!',
                   ),
-                if (_isSignUp)
                   _buildTextField(
-                    controller: _phoneController,
-                    keyboardType: .phone,
-                    label: 'Phone number',
-                    validator: requiredValidator,
-                  ),
-                _buildTextField(
-                  controller: _emailController,
-                  keyboardType: .emailAddress,
-                  label: 'Email',
-                  validator: (input) =>
-                      input!.isValidEmail() ? null : 'Check your email again!',
-                ),
-                _buildTextField(
-                  controller: _passwordController,
-                  label: 'Password',
-                  obscureText: true,
-                  validator: requiredValidator,
-                ),
-                if (_isSignUp)
-                  _buildTextField(
-                    controller: _cfPasswordController,
-                    label: 'Confirm password',
+                    controller: _passwordController,
+                    label: 'Password',
                     obscureText: true,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please confirm your password';
-                      }
-                      if (value.trim() != _passwordController.text.trim()) {
-                        return 'Passwords do not match';
-                      }
-                      return null;
-                    },
+                    validator: requiredValidator,
                   ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 32),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: _isSubmitting ? null : _submit,
-              style: FilledButton.styleFrom(
-                backgroundColor: primaryColor,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                  if (_isSignUp)
+                    _buildTextField(
+                      controller: _cfPasswordController,
+                      label: 'Confirm password',
+                      obscureText: true,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please confirm your password';
+                        }
+                        if (value.trim() != _passwordController.text.trim()) {
+                          return 'Passwords do not match';
+                        }
+                        return null;
+                      },
+                    ),
+                ],
               ),
-              child: _isSubmitting
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        color: Colors.white,
-                        strokeWidth: 2,
-                      ),
-                    )
-                  : const Text('Continue'),
             ),
-          ),
-        ],
+            const SizedBox(height: 32),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: _isSubmitting ? null : _submit,
+                style: FilledButton.styleFrom(
+                  backgroundColor: primaryColor,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
+                child: _isSubmitting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
+                      )
+                    : const Text('Continue'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

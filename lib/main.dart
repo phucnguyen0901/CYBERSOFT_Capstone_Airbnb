@@ -64,6 +64,7 @@ class _AirbnbAppState extends State<AirbnbApp> {
   @override
   Widget build(BuildContext context) {
     final authProvider = context.watch<AuthProvider>();
+    final currentWidth = MediaQuery.sizeOf(context).width;
     return MaterialApp(
       theme: ThemeData(
         fontFamily: GoogleFonts.googleSans().fontFamily,
@@ -90,18 +91,56 @@ class _AirbnbAppState extends State<AirbnbApp> {
         dividerTheme: DividerThemeData(color: Colors.grey[300]),
       ),
       home: Scaffold(
-        body: IndexedStack(
-          index: _navIndex,
+        body: Row(
           children: [
-            ExploreScreen(),
-            authProvider.isLogin
-                ? const ProfileScreen()
-                : const RegisterScreen(),
+            (currentWidth > 550) ? _navRail() : SizedBox.shrink(),
+            Expanded(
+              child: IndexedStack(
+                index: _navIndex,
+                children: [
+                  ExploreScreen(),
+                  authProvider.isLogin
+                      ? const ProfileScreen()
+                      : const RegisterScreen(),
+                ],
+              ),
+            ),
           ],
         ),
-        bottomNavigationBar: _navigationBar(),
+        bottomNavigationBar: (currentWidth < 550)
+            ? _navigationBar()
+            : SizedBox.shrink(),
       ),
       debugShowCheckedModeBanner: false,
+    );
+  }
+
+  NavigationRail _navRail() {
+    return NavigationRail(
+      selectedIndex: _navIndex,
+      labelType: NavigationRailLabelType.all,
+      onDestinationSelected: (int index) {
+        setState(() {
+          _navIndex = index;
+        });
+      },
+      destinations: List.generate(navBarItems.length, (index) {
+        final navItem = navBarItems[index];
+        return NavigationRailDestination(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          label: Text(
+            navItem['label']!,
+            style: const TextStyle(color: Colors.black, fontSize: 14),
+          ),
+          icon: stateSvgIcon(assetName: navItem['icon'], active: false),
+          selectedIcon: stateSvgIcon(
+            assetName: navItem['icon'],
+            active: true,
+            activeColor: primaryColor,
+          ),
+          indicatorShape: const RoundedRectangleBorder(),
+        );
+      }),
     );
   }
 

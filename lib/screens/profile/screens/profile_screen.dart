@@ -33,7 +33,7 @@ class _ProfileScreen extends State<ProfileScreen> {
       child: Row(
         children: [
           Expanded(
-            flex: (currentWidth > 1000) ? 2 : 4,
+            flex: (currentWidth > 900) ? 2 : 4,
             child: ProfileDetailScreen(popOnLogout: false),
           ),
           const SizedBox(width: 16),
