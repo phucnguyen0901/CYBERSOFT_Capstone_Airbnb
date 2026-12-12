@@ -16,13 +16,18 @@ class RegisterScreen extends StatelessWidget {
       isScrollControlled: true,
       context: context,
       builder: (sheetContext) {
+        final screenHeight = MediaQuery.sizeOf(sheetContext).height;
+        final bottomPadding = MediaQuery.viewInsetsOf(sheetContext).bottom;
         return Padding(
-          padding: const EdgeInsets.all(16),
-          child: AuthBottomSheet(
-            mode: mode,
-            onSubmit: (data) {
-              return _handleAuth(context, data);
-            },
+          padding: EdgeInsets.only(bottom: bottomPadding),
+          child: SizedBox(
+            height: screenHeight,
+            child: AuthBottomSheet(
+              mode: mode,
+              onSubmit: (data) {
+                return _handleAuth(context, data);
+              },
+            ),
           ),
         );
       },
