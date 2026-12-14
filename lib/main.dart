@@ -127,7 +127,7 @@ class _AirbnbAppState extends State<AirbnbApp> {
       destinations: List.generate(navBarItems.length, (index) {
         final navItem = navBarItems[index];
         return NavigationRailDestination(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.all(8),
           label: Text(
             navItem['label']!,
             style: const TextStyle(color: Colors.black, fontSize: 14),

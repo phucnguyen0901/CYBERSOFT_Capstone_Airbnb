@@ -70,11 +70,14 @@ class RegisterScreen extends StatelessWidget {
         Expanded(flex: 2, child: _appImage(aspectRatio: 3 / 4)),
         Expanded(
           flex: 3,
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: ClipRRect(
-              borderRadius: .circular(32),
-              child: _screenContent(context),
+          child: SafeArea(
+            left: false,
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: ClipRRect(
+                borderRadius: .circular(32),
+                child: _screenContent(context),
+              ),
             ),
           ),
         ),
@@ -98,71 +101,80 @@ class RegisterScreen extends StatelessWidget {
           topRight: .circular(32),
         ),
       ),
-      child: Column(
-        mainAxisAlignment: .center,
-        children: [
-          // const SizedBox(height: 48),
-          const Text('Welcome to', style: TextStyle(fontSize: titleFontSize)),
-          const Text(
-            'Airbnb Cybersoft',
-            style: TextStyle(
-              fontSize: headerFontSized,
-              fontWeight: .bold,
-              // color: primaryColor,
-            ),
-          ),
-          const SizedBox(height: 48),
-          InkWell(
-            onTap: () {
-              _bottomSheetModal(context, AuthMode.signIn);
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: primaryColor),
-                color: primaryColor,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisAlignment: .center,
+          children: [
+            // const SizedBox(height: 48),
+            const Text('Welcome to', style: TextStyle(fontSize: titleFontSize)),
+            const Text(
+              'Airbnb Cybersoft',
+              style: TextStyle(
+                fontSize: headerFontSized,
+                fontWeight: .bold,
+                // color: primaryColor,
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              child: const Text(
-                'Sign in to continue',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: .bold,
+            ),
+            const SizedBox(height: 48),
+            InkWell(
+              onTap: () {
+                _bottomSheetModal(context, AuthMode.signIn);
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: primaryColor),
+                  color: primaryColor,
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
+                child: const Text(
+                  'Sign in to continue',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: .bold,
+                  ),
                 ),
               ),
             ),
-          ),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 80, vertical: 8),
-            child: Divider(),
-          ),
-          const Text(
-            'Don\'t have an account?',
-            style: TextStyle(fontSize: 14, color: Colors.grey),
-          ),
-          const SizedBox(height: 8),
-          InkWell(
-            onTap: () {
-              _bottomSheetModal(context, AuthMode.signUp);
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              child: const Text(
-                'Sign up for today',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: .bold,
-                  color: Colors.black,
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 80, vertical: 8),
+              child: Divider(),
+            ),
+            const Text(
+              'Don\'t have an account?',
+              style: TextStyle(fontSize: 14, color: Colors.grey),
+            ),
+            const SizedBox(height: 8),
+            InkWell(
+              onTap: () {
+                _bottomSheetModal(context, AuthMode.signUp);
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 16,
+                ),
+                child: const Text(
+                  'Sign up for today',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: .bold,
+                    color: Colors.black,
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

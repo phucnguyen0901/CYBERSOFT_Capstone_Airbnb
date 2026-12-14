@@ -40,6 +40,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         appBar: _appBar(),
         floatingActionButton: MapButton(),
         body: SafeArea(
+          left: false,
           child: (currentWidth < 650) ? _compactView() : _largeView(),
         ),
       ),
