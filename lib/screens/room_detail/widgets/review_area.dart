@@ -107,6 +107,7 @@ class _ReviewArea extends State<ReviewArea> {
               child: Text('Empty!', style: TextStyle(color: Colors.grey)),
             )
           : ListView.builder(
+              padding: EdgeInsets.zero,
               scrollDirection: Axis.horizontal,
               itemCount: (revComments.length > 10) ? 10 : revComments.length,
               itemBuilder: (context, index) {

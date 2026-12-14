@@ -28,6 +28,7 @@ class DetailScreen extends StatelessWidget {
 
   AppBar _appBar(BuildContext context) {
     return AppBar(
+      backgroundColor: Colors.transparent,
       leading: IconButton(
         onPressed: () => Navigator.of(context).pop(),
         icon: Icon(Icons.arrow_back),
@@ -49,6 +50,7 @@ class DetailScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 SafeArea(
                   top: false,
+                  right: false,
                   child: Padding(
                     padding: EdgeInsets.only(left: 16),
                     child: Column(
@@ -59,7 +61,7 @@ class DetailScreen extends StatelessWidget {
                         RoomLocation(room: room),
                         const DividerWidget(),
                         Text(room.moTa),
-                        const SizedBox(height: 80),
+                        const SizedBox(height: 100),
                       ],
                     ),
                   ),
@@ -68,13 +70,14 @@ class DetailScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 16),
         Expanded(
           flex: 4,
           child: SingleChildScrollView(
             padding: EdgeInsets.all(16),
             child: SafeArea(
               top: false,
+              left: false,
               child: Column(
                 crossAxisAlignment: .start,
                 children: [
@@ -86,7 +89,7 @@ class DetailScreen extends StatelessWidget {
                   ReviewArea(maPhong: room.id!),
                   const DividerWidget(),
                   _notice(),
-                  const SizedBox(height: 80),
+                  const SizedBox(height: 100),
                 ],
               ),
             ),
