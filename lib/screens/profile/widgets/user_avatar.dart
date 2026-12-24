@@ -11,7 +11,7 @@ class UserAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     return CircleAvatar(
       radius: avtRadius,
-      backgroundImage: NetworkImage(user.avatar!),
+      backgroundImage: NetworkImage(user.avatar ?? ''),
       onBackgroundImageError: (exception, stackTrace) => Container(
         color: Colors.grey,
         child: const Icon(Icons.image_not_supported),
